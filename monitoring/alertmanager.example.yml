@@ -1,0 +1,15 @@
+# Copy to alertmanager.yml on the master and fill in. Never commit the real file.
+global:
+  smtp_smarthost: smtp.gmail.com:587
+  smtp_from: you@gmail.com
+  smtp_auth_username: you@gmail.com
+  smtp_auth_password: '<APP_PASSWORD>'
+route:
+  receiver: email
+  group_by: [alertname]
+  group_wait: 10s
+receivers:
+  - name: email
+    email_configs:
+      - to: you@gmail.com
+        send_resolved: true
